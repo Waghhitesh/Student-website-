@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduVerse</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f9;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        nav a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #ffd700;
+        }
+        section {
+            margin: 20px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #007bff;
+        }
+        form {
+            margin-top: 10px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        .readonly {
+            background-color: #f8f9fa;
+            cursor: not-allowed;
+        }
+        /* Dashboard Styles */
+        #dashboard {
+            display: none;
+        }
+        .menu-bar {
+            background-color: #343a40;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffd700;
+            margin-right: 20px;
+            text-shadow: 0 0 10px #ffd700;
+        }
+        .tabs a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .tabs a:hover {
+            color: #ffd700;
+        }
+        .tabs a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #ffd700;
+            transition: width 0.3s;
+        }
+        .tabs a:hover::after {
+            width: 100%;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        /* Calculator Styles (Updated Theme) */
+        #calculator-container {
+            max-width: 320px;
+            margin: 20px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #1c2526, #0a0f1b);
+            color: #e0e0e0;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3), inset 0 0 10px rgba(0, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #00ffcc;
+        }
+        #calculator-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.1) 10%, transparent 70%);
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        #display {
+            width: 100%;
+            height: 60px;
+            font-size: 28px;
+            text-align: right;
+            margin-bottom: 15px;
+            border: 1px solid #00ffcc;
+            border-radius: 8px;
+            padding: 10px;
+            box-sizing: border-box;
+            background-color: #0a0f1b;
+            color: #00ffcc;
+            box-shadow: inset 0 0 5px rgba(0, 255, 255, 0.5);
+            font-family: 'Courier New', monospace;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .buttons button {
+            padding: 15px;
+            font-size: 20px;
+            background-color: #2a3b4c;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #e0e0e0;
+            box-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
+        }
+        .buttons button:hover {
+            background-color: #00ffcc;
+            color: #0a0f1b;
+            box-shadow: 0 0 12px rgba(0, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+        .buttons button.operator {
+            background-color: #ff2a6d;
+            color: #fff;
+        }
+        .buttons button.operator:hover {
+            background-color: #ff5c8a;
+            box-shadow: 0 0 12px rgba(255, 42, 109, 0.5);
+        }
+        .buttons button.equal {
+            background-color: #00cc99;
+            color: #fff;
+            grid-column: span 2;
+        }
+        .buttons button.equal:hover {
+            background-color: #00ffaa;
+            box-shadow: 0 0 12px rgba(0, 204, 153, 0.5);
+        }
+        .buttons button.clear {
+            background-color: #ff4d4d;
+            color: #fff;
+            grid-column: span 2;
+        }
+        .buttons button.clear:hover {
+            background-color: #ff6666;
+            box-shadow: 0 0 12px rgba(255, 77, 77, 0.5);
+        }
+        #quote {
+            text-align: center;
+            margin-top: 20px;
+            font-style: italic;
+            color: #00ffcc;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+            font-size: 16px;
+        }
+        /* Circular Calendar Styles */
+        #calendar-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        #calendar-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        #calendar-circular {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            margin: 0 auto;
+        }
+        .calendar-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        .calendar-circle-bg {
+            stroke: #ddd;
+            stroke-width: 8px;
+            fill: none;
+        }
+        .calendar-circle-day {
+            stroke: #007bff;
+            stroke-width: 8px;
+            fill: none;
+            cursor: pointer;
+            transition: stroke 0.3s;
+        }
+        .calendar-circle-day.has-event {
+            stroke: #ff4136;
+        }
+        .calendar-circle-day:hover {
+            stroke: #0056b3;
+        }
+        #calendar-days text {
+            font-size: 12px;
+            fill: #333;
+            cursor: pointer;
+        }
+        #calendar-days text.has-event {
+            fill: #ff4136;
+            font-weight: bold;
+        }
+        #event-list {
+            margin-top: 20px;
+        }
+        #event-list ul {
+            list-style: none;
+            padding: 0;
+        }
+        #event-list li {
+            background: #f8f9fa;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #event-modal, #edit-event-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        #event-modal.active, #edit-event-modal.active {
+            display: block;
+        }
+        /* Task Manager Styles */
+        #task-manager {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        #task-form {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        #task-list {
+            list-style: none;
+            padding: 0;
+        }
+        #task-list li {
+            background: white;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        #task-list li.completed {
+            text-decoration: line-through;
+            color: #888;
+        }
+        #task-list li:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        /* Exam Timer Styles */
+        #exam-counter {
+            text-align: center;
+            padding: 20px;
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            margin: 20px auto;
+        }
+        #exam-select {
+            padding: 10px;
+            font-size: 16px;
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #555;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        #exam-name {
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #1abc9c;
+        }
+        #countdown ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        #countdown li {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 15px;
+        }
+        #countdown svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform: rotateZ(-90deg);
+        }
+        .countdown__svg_bg {
+            stroke: #333;
+            stroke-width: 8px;
+            fill: none;
+        }
+        .countdown__svg_remaining {
+            stroke-width: 8px;
+            fill: none;
+            stroke-linecap: round;
+            stroke-dasharray: 339px;
+            stroke-dashoffset: 0px;
+            transition: stroke-dashoffset 0.5s ease-in-out;
+        }
+        #days-container .countdown__svg_remaining { stroke: #ff4136; }
+        #hours-container .countdown__svg_remaining { stroke: #ffdc00; }
+        #minutes-container .countdown__svg_remaining { stroke: #2ecc40; }
+        #seconds-container .countdown__svg_remaining { stroke: #0074d9; }
+        #countdown span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            font-weight: bold;
+        }
+        #countdown .label {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            text-transform: capitalize;
+        }
+        #message {
+            font-size: 18px;
+            color: #aaa;
+        }
+        /* Timer (Pomodoro) Styles */
+        #timer-container {
+            max-width: 450px;
+            margin: 0 auto;
+            text-align: center;
+            background: linear-gradient(135deg, #f6f7fc, #e9ecf5);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        #timer-display {
+            font-size: 60px;
+            margin: 20px 0;
+            color: #333;
+            font-weight: bold;
+        }
+        #timer-progress {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 20px;
+        }
+        #timer-progress svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+        .timer-circle-bg {
+            stroke: #ddd;
+            stroke-width: 12;
+            fill: none;
+        }
+        .timer-circle-progress {
+            stroke: #007bff;
+            stroke-width: 12;
+            fill: none;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.35s;
+        }
+        #timer-controls button {
+            margin: 5px;
+            padding: 12px 25px;
+            font-size: 16px;
+        }
+        #timer-mode, #timer-sound {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        #pomodoro-settings {
+            display: none;
+            margin-bottom: 15px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        #custom-time {
+            display: none;
+            margin-bottom: 15px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        #timer-status {
+            margin-top: 10px;
+            font-size: 18px;
+            color: #555;
+        }
+        /* Resources Styles */
+        #resources-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .resource-section {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .resource-section h3 {
+            display: flex;
+            align-items: center;
+            color: #007bff;
+        }
+        .resource-section h3::before {
+            content: '';
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+            background-size: cover;
+        }
+        #flashcards h3::before {
+            content: '📚';
+        }
+        #pyqs h3::before {
+            content: '📝';
+        }
+        #important-questions h3::before {
+            content: '❓';
+        }
+        #revision-notes h3::before {
+            content: '📜';
+        }
+        /* Admin Styles */
+        #admin-list {
+            list-style: none;
+            padding: 0;
+        }
+        #admin-list li {
+            background: #f8f9fa;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #admin-list li:hover {
+            background: #e9ecef;
+        }
+        #student-profile {
+            display: none;
+        }
+        .profile-field {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .profile-field label {
+            font-weight: bold;
+            flex: 1;
+        }
+        .profile-field span {
+            flex: 2;
+            background-color: #f8f9fa;
+            padding: 5px;
+            border-radius: 4px;
+        }
+        #profile-events, #profile-tasks, #profile-activity {
+            margin-top: 20px;
+        }
+        #profile-events table, #profile-activity table {
+            width: 100%;
+        }
+        #profile-tasks ul {
+            width: 100%;
+            list-style: none;
+            padding: 0;
+        }
+        #profile-tasks li {
+            background: #f8f9fa;
+            margin-bottom: 5px;
+            padding: 5px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" onclick="showSection('home')">Home</a> |
+            <a href="#" onclick="showSection('auth')">Login/Signup</a> |
+            <a href="#" onclick="showSection('admin')">Admin</a>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h1>Welcome to EduVerse</h1>
+        <p>This website is for students to register and login. It allows you to create an account, log in, and access various tools. Data is stored locally in your browser for this basic version.</p>
+    </section>
+
+    <section id="auth" style="display: none;">
+        <div>
+            <button onclick="showTab('login')">Login</button>
+            <button onclick="showTab('register')">Register</button>
+        </div>
+        <div id="login-tab" style="display: none;">
+            <form id="login-form">
+                <label>Username or Mobile:</label><input type="text" id="login-user"><br>
+                <label>Password:</label><input type="password" id="login-pass"><br>
+                <button type="button" onclick="login()">Login</button>
+            </form>
+            <a href="#" onclick="showForgot()">Forgot Password?</a>
+            <div id="forgot" style="display: none;">
+                <label>Mobile:</label><input type="text" id="forgot-mobile"><br>
+                <button type="button" onclick="sendOTP()">Send OTP</button>
+                <div id="otp-div" style="display: none;">
+                    <label>OTP:</label><input type="text" id="otp"><br>
+                    <button type="button" onclick="verifyOTP()">Verify</button>
+                </div>
+                <div id="reset-pass" style="display: none;">
+                    <label>New Password:</label><input type="password" id="new-pass"><br>
+                    <label>Confirm New Password:</label><input type="password" id="new-confirm"><br>
+                    <button type="button" onclick="resetPassword()">Reset Password</button>
+                </div>
+            </div>
+        </div>
+        <div id="register-tab" style="display: none;">
+            <form id="register-form">
+                <label>Username:</label><input type="text" id="reg-user"><br>
+                <label>Password:</label><input type="password" id="reg-pass"><br>
+                <label>Confirm Password:</label><input type="password" id="reg-confirm"><br>
+                <label>Name:</label><input type="text" id="reg-name"><br>
+                <label>DOB:</label><input type="date" id="reg-dob"><br>
+                <label>College Name:</label><input type="text" id="reg-college"><br>
+                <label>Class/Year:</label><input type="text" id="reg-class"><br>
+                <label>Branch:</label><input type="text" id="reg-branch"><br>
+                <label>Mobile Number or Email:</label><input type="text" id="reg-contact"><br>
+                <button type="button" onclick="register()">Register</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="dashboard">
+        <div class="menu-bar">
+            <div class="logo">EduVerse 🌌</div>
+            <div class="tabs">
+                <a href="#" onclick="showTabContent('calculator-tab')">Calculator</a>
+                <a href="#" onclick="showTabContent('calendar-tab')">Calendar</a>
+                <a href="#" onclick="showTabContent('task-manager-tab')">Task Manager</a>
+                <a href="#" onclick="showTabContent('exam-timer-tab')">Exam Timer</a>
+                <a href="#" onclick="showTabContent('timer-tab')">Timer</a>
+                <a href="#" onclick="showTabContent('syllabus-tracker-tab')">Syllabus Tracker</a>
+                <a href="#" onclick="showTabContent('resources-tab')">Resources</a>
+                <a href="#" onclick="showTabContent('mentor-tab')">Personalised Mentor</a>
+            </div>
+            <button onclick="logout()" style="margin-left: auto;">Logout</button>
+        </div>
+        <div id="calculator-tab" class="tab-content">
+            <h1>Universe Calculator</h1>
+            <div id="calculator-container">
+                <input type="text" id="display" readonly>
+                <div class="buttons">
+                    <button onclick="clearDisplay()" class="clear">C</button>
+                    <button onclick="deleteLast()" class="clear">DEL</button>
+                    <button onclick="appendToDisplay('7')">7</button>
+                    <button onclick="appendToDisplay('8')">8</button>
+                    <button onclick="appendToDisplay('9')">9</button>
+                    <button onclick="appendToDisplay('/')" class="operator">/</button>
+                    <button onclick="appendToDisplay('4')">4</button>
+                    <button onclick="appendToDisplay('5')">5</button>
+                    <button onclick="appendToDisplay('6')">6</button>
+                    <button onclick="appendToDisplay('*')" class="operator">*</button>
+                    <button onclick="appendToDisplay('1')">1</button>
+                    <button onclick="appendToDisplay('2')">2</button>
+                    <button onclick="appendToDisplay('3')">3</button>
+                    <button onclick="appendToDisplay('-')" class="operator">-</button>
+                    <button onclick="appendToDisplay('0')">0</button>
+                    <button onclick="appendToDisplay('.')">.</button>
+                    <button onclick="calculate()" class="equal">=</button>
+                    <button onclick="appendToDisplay('+')" class="operator">+</button>
+                </div>
+            </div>
+            <div id="quote">"The universe is full of magical things patiently waiting for our wits to grow sharper." - Eden Phillpotts</div>
+        </div>
+        <div id="calendar-tab" class="tab-content">
+            <h1>Personalized Circular Calendar</h1>
+            <div id="calendar-container">
+                <div id="calendar-header">
+                    <select id="month-select">
+                        <option value="0">January</option>
+                        <option value="1">February</option>
+                        <option value="2">March</option>
+                        <option value="3">April</option>
+                        <option value="4">May</option>
+                        <option value="5">June</option>
+                        <option value="6">July</option>
+                        <option value="7">August</option>
+                        <option value="8">September</option>
+                        <option value="9">October</option>
+                        <option value="10">November</option>
+                        <option value="11">December</option>
+                    </select>
+                    <select id="year-select">
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                    </select>
+                    <button onclick="renderCircularCalendar()">Go</button>
+                </div>
+                <div id="calendar-circular">
+                    <svg viewBox="0 0 400 400">
+                        <circle class="calendar-circle-bg" cx="200" cy="200" r="180"></circle>
+                        <g id="calendar-days"></g>
+                    </svg>
+                </div>
+                <div id="event-list">
+                    <h3>Events</h3>
+                    <ul id="events-ul"></ul>
+                </div>
+            </div>
+            <div id="event-modal">
+                <h2>Add Event</h2>
+                <label>Date:</label><input type="text" id="event-date" readonly><br>
+                <label>Title:</label><input type="text" id="event-title"><br>
+                <label>Description:</label><textarea id="event-desc"></textarea><br>
+                <label>Reminder:</label><input type="checkbox" id="event-reminder"><br>
+                <button onclick="saveEvent()">Save</button>
+                <button onclick="closeModal()">Cancel</button>
+            </div>
+            <div id="edit-event-modal">
+                <h2>Edit Event</h2>
+                <label>Date:</label><input type="text" id="edit-event-date" readonly><br>
+                <label>Title:</label><input type="text" id="edit-event-title"><br>
+                <label>Description:</label><textarea id="edit-event-desc"></textarea><br>
+                <label>Reminder:</label><input type="checkbox" id="edit-event-reminder"><br>
+                <button onclick="updateEvent()">Update</button>
+                <button onclick="closeEditModal()">Cancel</button>
+            </div>
+        </div>
+        <div id="task-manager-tab" class="tab-content">
+            <h1>Task Manager</h1>
+            <div id="task-manager">
+                <div id="task-form">
+                    <label>Title:</label><input type="text" id="task-title" placeholder="Task Title"><br>
+                    <label>Description:</label><textarea id="task-desc" placeholder="Task Description"></textarea><br>
+                    <label>Due Date:</label><input type="date" id="task-due"><br>
+                    <label>Priority:</label>
+                    <select id="task-priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select><br>
+                    <label>Reminder:</label><input type="checkbox" id="task-reminder"><br>
+                    <button onclick="addTask()">Add Task</button>
+                </div>
+                <ul id="task-list"></ul>
+            </div>
+        </div>
+        <div id="exam-timer-tab" class="tab-content">
+            <h1>Exam Timer</h1>
+            <div id="exam-counter">
+                <select id="exam-select">
+                    <option value="">Select your exam</option>
+                    <option value="jee-mains">Jee Mains 2026</option>
+                    <option value="jee-advanced">Jee Advanced 2026</option>
+                    <option value="neet">Neet 2026</option>
+                    <option value="mht-cet">Mht Cet 2026</option>
+                    <option value="wbjee">WBJEE 2026</option>
+                </select>
+                <div id="exam-display" style="display: none;">
+                    <h2 id="exam-name"></h2>
+                    <div id="countdown" style="display: none;">
+                        <ul>
+                            <li id="days-container">
+                                <svg viewBox="0 0 120 120">
+                                    <circle class="countdown__svg_bg" r="54" cx="60" cy="60"></circle>
+                                    <circle class="countdown__svg_remaining" r="54" cx="60" cy="60"></circle>
+                                </svg>
+                                <span id="days">0</span>
+                                <div class="label">days</div>
+                            </li>
+                            <li id="hours-container">
+                                <svg viewBox="0 0 120 120">
+                                    <circle class="countdown__svg_bg" r="54" cx="60" cy="60"></circle>
+                                    <circle class="countdown__svg_remaining" r="54" cx="60" cy="60"></circle>
+                                </svg>
+                                <span id="hours">0</span>
+                                <div class="label">hours</div>
+                            </li>
+                            <li id="minutes-container">
+                                <svg viewBox="0 0 120 120">
+                                    <circle class="countdown__svg_bg" r="54" cx="60" cy="60"></circle>
+                                    <circle class="countdown__svg_remaining" r="54" cx="60" cy="60"></circle>
+                                </svg>
+                                <span id="minutes">0</span>
+                                <div class="label">minutes</div>
+                            </li>
+                            <li id="seconds-container">
+                                <svg viewBox="0 0 120 120">
+                                    <circle class="countdown__svg_bg" r="54" cx="60" cy="60"></circle>
+                                    <circle class="countdown__svg_remaining" r="54" cx="60" cy="60"></circle>
+                                </svg>
+                                <span id="seconds">0</span>
+                                <div class="label">seconds</div>
+                            </li>
+                        </ul>
+                    </div>
+                    <p id="message" style="display: none;">Timer will be updated soon</p>
+                </div>
+            </div>
+        </div>
+        <div id="timer-tab" class="tab-content">
+            <h1>Pomodoro Timer</h1>
+            <div id="timer-container">
+                <select id="timer-mode">
+                    <option value="pomodoro">Pomodoro</option>
+                    <option value="countdown">Countdown</option>
+                    <option value="stopwatch">Stopwatch</option>
+                </select>
+                <div id="pomodoro-settings">
+                    <label>Work Time (min):</label><input type="number" id="work-time" value="25" min="1" max="120"><br>
+                    <label>Short Break (min):</label><input type="number" id="short-break" value="5" min="1" max="60"><br>
+                    <label>Long Break (min):</label><input type="number" id="long-break" value="15" min="1" max="60"><br>
+                    <label>Cycles before Long Break:</label><input type="number" id="cycles" value="4" min="1" max="10"><br>
+                </div>
+                <div id="custom-time">
+                    <label>Time (min):</label><input type="number" id="custom-minutes" value="25" min="1" max="120"><br>
+                    <label>Direction:</label>
+                    <select id="timer-direction">
+                        <option value="down">Countdown</option>
+                        <option value="up">Count Up</option>
+                    </select>
+                </div>
+                <select id="timer-sound">
+                    <option value="none">None</option>
+                    <option value="rain">Rain</option>
+                    <option value="jungle">Jungle</option>
+                </select>
+                <div id="timer-progress">
+                    <svg viewBox="0 0 250 250">
+                        <circle class="timer-circle-bg" cx="125" cy="125" r="110"></circle>
+                        <circle id="timer-circle-progress" class="timer-circle-progress" cx="125" cy="125" r="110" stroke-dasharray="690.82" stroke-dashoffset="690.82"></circle>
+                    </svg>
+                    <div id="timer-display">25:00</div>
+                </div>
+                <div id="timer-controls">
+                    <button onclick="startTimer()">Start</button>
+                    <button onclick="pauseTimer()" disabled>Pause</button>
+                    <button onclick="resetTimer()">Reset</button>
+                </div>
+                <div id="timer-status"></div>
+            </div>
+            <audio id="rain-sound" loop src="https://www.soundjay.com/nature/rain-01.mp3"></audio>
+            <audio id="jungle-sound" loop src="https://www.soundjay.com/nature/forest-01.mp3"></audio>
+            <audio id="alert-sound" src="https://www.soundjay.com/buttons/beep-07.mp3"></audio>
+        </div>
+        <div id="syllabus-tracker-tab" class="tab-content">
+            <h1>Syllabus Tracker</h1>
+            <p>Coming soon...</p>
+        </div>
+        <div id="resources-tab" class="tab-content">
+            <h1>Resources</h1>
+            <div id="resources-container">
+                <div id="flashcards" class="resource-section">
+                    <h3>Flashcards</h3>
+                    <p>Create and review flashcards to aid memorization of key concepts and terms.</p>
+                </div>
+                <div id="pyqs" class="resource-section">
+                    <h3>Previous Year Questions (PYQs)</h3>
+                    <p>Access a collection of previous year question papers to practice and prepare effectively.</p>
+                </div>
+                <div id="important-questions" class="resource-section">
+                    <h3>Important Questions</h3>
+                    <p>Find curated lists of important questions to focus your study efforts.</p>
+                </div>
+                <div id="revision-notes" class="resource-section">
+                    <h3>Revision Notes</h3>
+                    <p>Access concise revision notes for quick review before exams.</p>
+                </div>
+            </div>
+        </div>
+        <div id="mentor-tab" class="tab-content">
+            <h1>Personalised Mentor</h1>
+            <p>Coming soon...</p>
+        </div>
+    </section>
+
+    <section id="admin" style="display: none;">
+        <label>Admin Username:</label><input type="text" id="admin-user"><br>
+        <label>Access Code:</label><input type="password" id="admin-code"><br>
+        <button type="button" onclick="accessData()">Access Data</button>
+        <div id="data-div" style="display: none;">
+            <h2>Student Profiles</h2>
+            <ul id="admin-list"></ul>
+            <button onclick="downloadAllCSV()">Download All as CSV</button>
+        </div>
+        <div id="student-profile">
+            <button onclick="backToList()">Back to List</button>
+            <h2 id="profile-title">Student Profile</h2>
+            <div class="profile-field">
+                <label>Username:</label>
+                <span id="profile-username"></span>
+            </div>
+            <div class="profile-field">
+                <label>Name:</label>
+                <span id="profile-name"></span>
+            </div>
+            <div class="profile-field">
+                <label>DOB:</label>
+                <span id="profile-dob"></span>
+            </div>
+            <div class="profile-field">
+                <label>College:</label>
+                <span id="profile-college"></span>
+            </div>
+            <div class="profile-field">
+                <label>Class/Year:</label>
+                <span id="profile-class"></span>
+            </div>
+            <div class="profile-field">
+                <label>Branch:</label>
+                <span id="profile-branch"></span>
+            </div>
+            <div class="profile-field">
+                <label>Contact:</label>
+                <span id="profile-contact"></span>
+            </div>
+            <div id="profile-events">
+                <h3>Events</h3>
+                <table id="profile-events-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Title</th>
+                            <th>Reminder</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div id="profile-tasks">
+                <h3>Tasks</h3>
+                <ul id="profile-tasks-list"></ul>
+            </div>
+            <div id="profile-activity">
+                <h3>Activity Log</h3>
+                <table id="profile-activity-table">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <button onclick="downloadStudentCSV()">Download Student Data as CSV</button>
+        </div>
+    </section>
+
+    <script>
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let currentUser = null;
+        let otp = '';
+        let resetMobile = '';
+        let selectedDate = null;
+        let selectedEventIndex = -1;
+        let selectedStudent = null;
+
+        function showSection(sectionId) {
+            const sections = ['home', 'auth', 'dashboard', 'admin'];
+            sections.forEach(id => {
+                document.getElementById(id).style.display = 'none';
+            });
+            document.getElementById(sectionId).style.display = 'block';
+            if (sectionId === 'auth') {
+                showTab('login');
+            }
+            if (sectionId === 'dashboard') {
+                showTabContent('calculator-tab');
+                checkNotifications();
+            }
+            if (sectionId === 'admin') {
+                document.getElementById('data-div').style.display = 'none';
+                document.getElementById('student-profile').style.display = 'none';
+            }
+        }
+
+        function showTab(tabId) {
+            document.getElementById('login-tab').style.display = 'none';
+            document.getElementById('register-tab').style.display = 'none';
+            document.getElementById(tabId + '-tab').style.display = 'block';
+        }
+
+        function showTabContent(tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (tabId === 'calendar-tab') {
+                renderCircularCalendar();
+            }
+            if (tabId === 'task-manager-tab') {
+                renderTasks();
+            }
+            if (tabId === 'exam-timer-tab') {
+                initExamTimer();
+            }
+            if (tabId === 'timer-tab') {
+                initTimer();
+            }
+        }
+
+        function register() {
+            const username = document.getElementById('reg-user').value.trim();
+            const password = document.getElementById('reg-pass').value;
+            const confirm = document.getElementById('reg-confirm').value;
+            const name = document.getElementById('reg-name').value.trim();
+            const dob = document.getElementById('reg-dob').value;
+            const college = document.getElementById('reg-college').value.trim();
+            const userClass = document.getElementById('reg-class').value.trim();
+            const branch = document.getElementById('reg-branch').value.trim();
+            const contact = document.getElementById('reg-contact').value.trim();
+
+            if (!username || !password || !name || !dob || !college || !userClass || !branch || !contact) {
+                alert('All fields are required.');
+                return;
+            }
+            if (password !== confirm) {
+                alert('Passwords do not match.');
+                return;
+            }
+            if (users.some(u => u.username === username)) {
+                alert('Username already exists. Choose a unique one.');
+                return;
+            }
+
+            const newUser = { username, password, name, dob, college, userClass, branch, contact, events: [], tasks: [], activityLog: [{ timestamp: new Date().toISOString(), action: 'Registered' }] };
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            alert('Registration successful! You can now login.');
+            showTab('login');
+        }
+
+        function login() {
+            const input = document.getElementById('login-user').value.trim();
+            const password = document.getElementById('login-pass').value;
+
+            const user = users.find(u => (u.username === input || u.contact === input) && u.password === password);
+            if (user) {
+                currentUser = user;
+                if (!currentUser.activityLog) currentUser.activityLog = [];
+                currentUser.activityLog.push({ timestamp: new Date().toISOString(), action: 'Logged in' });
+                localStorage.setItem('users', JSON.stringify(users));
+                showSection('dashboard');
+            } else {
+                alert('Invalid credentials.');
+            }
+        }
+
+        function logout() {
+            if (currentUser) {
+                currentUser.activityLog.push({ timestamp: new Date().toISOString(), action: 'Logged out' });
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            currentUser = null;
+            showSection('home');
+        }
+
+        function showForgot() {
+            document.getElementById('forgot').style.display = 'block';
+        }
+
+        function sendOTP() {
+            const mobile = document.getElementById('forgot-mobile').value.trim();
+            if (!mobile) {
+                alert('Enter mobile number.');
+                return;
+            }
+            const user = users.find(u => u.contact === mobile);
+            if (!user) {
+                alert('No account found with this mobile.');
+                return;
+            }
+            otp = Math.floor(1000 + Math.random() * 9000).toString();
+            alert('OTP sent to your mobile: ' + otp);
+            resetMobile = mobile;
+            document.getElementById('otp-div').style.display = 'block';
+        }
+
+        function verifyOTP() {
+            const inputOtp = document.getElementById('otp').value.trim();
+            if (inputOtp === otp) {
+                document.getElementById('reset-pass').style.display = 'block';
+            } else {
+                alert('Invalid OTP.');
+            }
+        }
+
+        function resetPassword() {
+            const newPass = document.getElementById('new-pass').value;
+            const confirm = document.getElementById('new-confirm').value;
+            if (newPass !== confirm) {
+                alert('Passwords do not match.');
+                return;
+            }
+            const userIndex = users.findIndex(u => u.contact === resetMobile);
+            if (userIndex !== -1) {
+                users[userIndex].password = newPass;
+                users[userIndex].activityLog.push({ timestamp: new Date().toISOString(), action: 'Reset password' });
+                localStorage.setItem('users', JSON.stringify(users));
+                alert('Password reset successful! You can now login.');
+                showTab('login');
+                document.getElementById('forgot').style.display = 'none';
+                document.getElementById('otp-div').style.display = 'none';
+                document.getElementById('reset-pass').style.display = 'none';
+            }
+        }
+
+        function accessData() {
+            const adminUser = document.getElementById('admin-user').value.trim();
+            const code = document.getElementById('admin-code').value;
+            if (adminUser === 'admin' && code === '59') {
+                document.getElementById('data-div').style.display = 'block';
+                document.getElementById('student-profile').style.display = 'none';
+                renderAdminList();
+            } else {
+                alert('Invalid admin credentials.');
+            }
+        }
+
+        function renderAdminList() {
+            const list = document.getElementById('admin-list');
+            list.innerHTML = '';
+            users.forEach((user, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<strong>${user.username}</strong> - ${user.name} <button onclick="deleteUser(${index})">Delete</button>`;
+                li.onclick = (e) => {
+                    if (e.target.tagName !== 'BUTTON') showStudentProfile(user);
+                };
+                list.appendChild(li);
+            });
+        }
+
+        function deleteUser(index) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                users.splice(index, 1);
+                localStorage.setItem('users', JSON.stringify(users));
+                renderAdminList();
+            }
+        }
+
+        function showStudentProfile(student) {
+            selectedStudent = student;
+            document.getElementById('profile-title').textContent = `${student.name}'s Profile`;
+            document.getElementById('profile-username').textContent = student.username;
+            document.getElementById('profile-name').textContent = student.name;
+            document.getElementById('profile-dob').textContent = student.dob;
+            document.getElementById('profile-college').textContent = student.college;
+            document.getElementById('profile-class').textContent = student.userClass;
+            document.getElementById('profile-branch').textContent = student.branch;
+            document.getElementById('profile-contact').textContent = student.contact;
+
+            const eventsTbody = document.querySelector('#profile-events-table tbody');
+            eventsTbody.innerHTML = '';
+            student.events.forEach(event => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${event.date}</td>
+                    <td>${event.title}</td>
+                    <td>${event.reminder ? 'Yes' : 'No'}</td>
+                `;
+                eventsTbody.appendChild(row);
+            });
+
+            const tasksList = document.getElementById('profile-tasks-list');
+            tasksList.innerHTML = '';
+            student.tasks.forEach(task => {
+                const li = document.createElement('li');
+                li.classList.toggle('completed', task.completed);
+                li.innerHTML = `${task.title} - Due: ${task.due} ${task.reminder ? '(Reminder)' : ''} - Completed: ${task.completed ? 'Yes' : 'No'}`;
+                tasksList.appendChild(li);
+            });
+
+            const activityTbody = document.querySelector('#profile-activity-table tbody');
+            activityTbody.innerHTML = '';
+            (student.activityLog || []).forEach(log => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${log.timestamp}</td>
+                    <td>${log.action}</td>
+                `;
+                activityTbody.appendChild(row);
+            });
+
+            document.getElementById('data-div').style.display = 'none';
+            document.getElementById('student-profile').style.display = 'block';
+        }
+
+        function backToList() {
+            document.getElementById('student-profile').style.display = 'none';
+            document.getElementById('data-div').style.display = 'block';
+        }
+
+        function downloadAllCSV() {
+            let csv = 'Username,Name,DOB,College,Class/Year,Branch,Contact\n';
+            users.forEach(user => {
+                csv += `${user.username},${user.name},${user.dob},${user.college},${user.userClass},${user.branch},${user.contact}\n`;
+            });
+            const a = document.createElement('a');
+            a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+            a.target = '_blank';
+            a.download = 'all_students.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        function downloadStudentCSV() {
+            if (!selectedStudent) return;
+            let csv = 'Field,Value\n';
+            csv += `Username,${selectedStudent.username}\n`;
+            csv += `Name,${selectedStudent.name}\n`;
+            csv += `DOB,${selectedStudent.dob}\n`;
+            csv += `College,${selectedStudent.college}\n`;
+            csv += `Class/Year,${selectedStudent.userClass}\n`;
+            csv += `Branch,${selectedStudent.branch}\n`;
+            csv += `Contact,${selectedStudent.contact}\n`;
+            csv += '\nEvents (Date,Title,Reminder):\n';
+            selectedStudent.events.forEach(event => {
+                csv += `${event.date},${event.title},${event.reminder}\n`;
+            });
+            csv += '\nTasks (Title,Due,Reminder,Completed):\n';
+            selectedStudent.tasks.forEach(task => {
+                csv += `${task.title},${task.due},${task.reminder},${task.completed}\n`;
+            });
+            csv += '\nActivity Log (Timestamp,Action):\n';
+            (selectedStudent.activityLog || []).forEach(log => {
+                csv += `${log.timestamp},${log.action}\n`;
+            });
+            const a = document.createElement('a');
+            a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+            a.target = '_blank';
+            a.download = `${selectedStudent.username}_profile.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // Calculator Functions
+        function appendToDisplay(value) {
+            document.getElementById('display').value += value;
+        }
+
+        function clearDisplay() {
+            document.getElementById('display').value = '';
+        }
+
+        function deleteLast() {
+            let current = document.getElementById('display').value;
+            document.getElementById('display').value = current.slice(0, -1);
+        }
+
+        function calculate() {
+            try {
+                document.getElementById('display').value = eval(document.getElementById('display').value);
+            } catch (error) {
+                alert('Invalid calculation');
+                clearDisplay();
+            }
+        }
+
+        // Circular Calendar Functions
+        function renderCircularCalendar() {
+            const month = parseInt(document.getElementById('month-select').value);
+            const year = parseInt(document.getElementById('year-select').value);
+            const daysGroup = document.getElementById('calendar-days');
+            daysGroup.innerHTML = '';
+
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const radius = 180;
+            const centerX = 200;
+            const centerY = 200;
+            const angleStep = (2 * Math.PI) / daysInMonth;
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const hasEvent = currentUser.events.some(e => e.date === dateStr);
+                const angle = (day - 1) * angleStep - Math.PI / 2;
+                const arcLength = 2 * Math.PI * radius / daysInMonth;
+                const startX = centerX + radius * Math.cos(angle);
+                const startY = centerY + radius * Math.sin(angle);
+                const endX = centerX + radius * Math.cos(angle + angleStep);
+                const endY = centerY + radius * Math.sin(angle + angleStep);
+
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', `M ${startX} ${startY} A ${radius} ${radius} 0 0 1 ${endX} ${endY}`);
+                path.setAttribute('class', `calendar-circle-day ${hasEvent ? 'has-event' : ''}`);
+                path.setAttribute('data-date', dateStr);
+                path.addEventListener('click', () => openModal(dateStr));
+                daysGroup.appendChild(path);
+
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                const textRadius = radius - 20;
+                const textX = centerX + textRadius * Math.cos(angle + angleStep / 2);
+                const textY = centerY + textRadius * Math.sin(angle + angleStep / 2);
+                text.setAttribute('x', textX);
+                text.setAttribute('y', textY);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('dy', '0.35em');
+                text.setAttribute('class', hasEvent ? 'has-event' : '');
+                text.textContent = day;
+                text.addEventListener('click', () => openModal(dateStr));
+                daysGroup.appendChild(text);
+            }
+            renderEventList(year, month);
+        }
+
+        function renderEventList(year, month) {
+            const eventList = document.getElementById('events-ul');
+            eventList.innerHTML = '';
+            currentUser.events.filter(e => {
+                const [eYear, eMonth] = e.date.split('-');
+                return parseInt(eYear) === year && parseInt(eMonth) - 1 === month;
+            }).forEach((event, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    ${event.date}: ${event.title} (Reminder: ${event.reminder ? 'Yes' : 'No'})
+                    <button onclick="editEvent(${index})">Edit</button>
+                    <button onclick="deleteEvent(${index})">Delete</button>
+                `;
+                eventList.appendChild(li);
+            });
+        }
+
+        function openModal(date) {
+            selectedDate = date;
+            document.getElementById('event-date').value = date;
+            document.getElementById('event-title').value = '';
+            document.getElementById('event-desc').value = '';
+            document.getElementById('event-reminder').checked = false;
+            document.getElementById('event-modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('event-modal').classList.remove('active');
+        }
+
+        function saveEvent() {
+            const title = document.getElementById('event-title').value.trim();
+            const desc = document.getElementById('event-desc').value.trim();
+            const reminder = document.getElementById('event-reminder').checked;
+            if (!title) {
+                alert('Title required.');
+                return;
+            }
+            currentUser.events.push({ date: selectedDate, title, desc, reminder });
+            currentUser.activityLog.push({ timestamp: new Date().toISOString(), action: `Added event: ${title}` });
+            updateUsers();
+            closeModal();
+            renderCircularCalendar();
+        }
+
+        function editEvent(index) {
+            selectedEventIndex = index;
+            const event = currentUser.events[index];
+            document.getElementById('edit-event-date').value = event.date;
+            document.getElementById('edit-event-title').value = event.title;
+            document.getElementById('edit-event-desc').value = event.desc || '';
+            document.getElementById('edit-event-reminder').checked = event.reminder;
+            document.getElementById('edit-event-modal').classList.add('active');
+        }
+
+        function closeEditModal() {
+            document.getElementById('edit-event-modal').classList.remove('active');
+        }
+
+        function updateEvent() {
+            const title = document.getElementById('edit-event-title').value.trim();
+            const desc = document.getElementById('edit-event-desc').value.trim();
+            const reminder = document.getElementById('edit-event-reminder').checked;
+            if (!title) {
+                alert('Title required.');
+                return;
+            }
+            currentUser.events[selectedEventIndex] = { ...currentUser.events[selectedEventIndex], title, desc, reminder };
+            currentUser.activityLog.push({ timestamp: new Date().toISOString(), action: `Updated event: ${title}` });
+            updateUsers();
+            closeEditModal();
+            renderCircularCalendar();
+        }
+
+        function deleteEvent(index) {
+            if (confirm('Are you sure you want to delete this event?')) {
+                const title = currentUser.events[index].title;
+                currentUser.events.splice(index, 1);
+                currentUser.activityLog.push({ timestamp: new Date().toISOString(), action: `Deleted event: ${title}` });
+                updateUsers();
+                renderCircularCalendar();
+            }
+        }
+
+        // Task Manager Functions
+        function addTask() {
+            const title = document.getElementById('task-title').value.trim();
+            const desc = document.getElementById('task-desc').value.trim();
+            const due = document.getElementById('task-due').value;
+            const priority = document.getElementById('task-priority').value;
+            const reminder = document.getElementById('task-reminder').checked;
+            if (!title || !due) {
+                alert('Title and due date required.');
+                return;
+            }
+            currentUser.tasks.push({ title, desc, due, priority, reminder, completed: false });
+            currentUser.activityLog.push({ timestamp: new Date().toISOString(), action: `Added task: ${title}` });
+            updateUsers();
+            renderTasks();
+            document.getElementById('task-title').value = '';
+            document.getElementById('task-desc').value = '';
+            document.getElementById('task-due').value = '';
+            document.getElementById('task-priority').value = 'medium';
+            document.getElementById('task-reminder').checked = false;
+        }
+
+        function renderTasks() {
+            const taskList = document.getElementById('task-list');
+            taskList.innerHTML = '';
+            currentUser.tasks.forEach((task, index) => {
+                const li = document.createElement('li');
+                li.classList.toggle('completed', task.completed);
+                li.innerHTML = `
+                    <div>
+                        <strong>${task.title}</strong> (${task.priority}) - Due: ${task.due} ${task.reminder ? '(Reminder)' : ''}
+                        <p>${task.desc || ''}</p>
+                    </div>
+                    <div>
+                        <button onclick="toggleTask(${index})">Toggle Complete</button>
+                        <button onclick="deleteTask(${index})">Delete</button>
+                    </div>
+                `;
+                taskList.appendChild(li);
+            });
+        }
+
+        function toggleTask(index) {
+            const task = currentUser.tasks[index];
+            task.completed = !task.completed;
+            const action = task.completed ? `Completed task: ${task.title}` : `Marked task as incomplete: ${task.title}`;
+            currentUser.activityLog.push({ timestamp: new Date().toISOString(), action });
+            updateUsers();
+            renderTasks();
+        }
+
+        function deleteTask(index) {
+            const title = currentUser.tasks[index].title;
+            currentUser.tasks.splice(index, 1);
+            currentUser.activityLog.push({ timestamp: new Date().toISOString(), action: `Deleted task: ${title}` });
+            updateUsers();
+            renderTasks();
+        }
+
+        // Exam Timer Functions
+        function initExamTimer() {
+            const examSelect = document.getElementById('exam-select');
+            const display = document.getElementById('exam-display');
+            const examName = document.getElementById('exam-name');
+            const countdown = document.getElementById('countdown');
+            const message = document.getElementById('message');
+
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            const daysCircle = document.querySelector('#days-container .countdown__svg_remaining');
+            const hoursCircle = document.querySelector('#hours-container .countdown__svg_remaining');
+            const minutesCircle = document.querySelector('#minutes-container .countdown__svg_remaining');
+            const secondsCircle = document.querySelector('#seconds-container .countdown__svg_remaining');
+
+            const circumference = 2 * Math.PI * 54;
+
+            let countdownInterval;
+
+            examSelect.addEventListener('change', () => {
+                const value = examSelect.value;
+                if (!value) return;
+
+                const selectedText = examSelect.options[examSelect.selectedIndex].text;
+                examName.textContent = selectedText;
+
+                if (countdownInterval) {
+                    clearInterval(countdownInterval);
+                }
+
+                if (value === 'jee-mains') {
+                    const targetDate = new Date('2026-01-18T00:00:00').getTime();
+                    countdown.style.display = 'block';
+                    message.style.display = 'none';
+                    startCountdown(targetDate);
+                } else {
+                    countdown.style.display = 'none';
+                    message.style.display = 'block';
+                }
+
+                display.style.display = 'block';
+            });
+
+            function startCountdown(target) {
+                updateCountdown(target);
+                countdownInterval = setInterval(() => updateCountdown(target), 1000);
+            }
+
+            function updateCountdown(target) {
+                const now = new Date().getTime();
+                const remaining = target - now;
+
+                if (remaining < 0) {
+                    clearInterval(countdownInterval);
+                    daysEl.textContent = 0;
+                    hoursEl.textContent = 0;
+                    minutesEl.textContent = 0;
+                    secondsEl.textContent = 0;
+                    setCircle(daysCircle, 0);
+                    setCircle(hoursCircle, 0);
+                    setCircle(minutesCircle, 0);
+                    setCircle(secondsCircle, 0);
+                    return;
+                }
+
+                const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((remaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+
+                daysEl.textContent = days;
+                hoursEl.textContent = hours;
+                minutesEl.textContent = minutes;
+                secondsEl.textContent = seconds;
+
+                setCircle(daysCircle, days / 365);
+                setCircle(hoursCircle, hours / 24);
+                setCircle(minutesCircle, minutes / 60);
+                setCircle(secondsCircle, seconds / 60);
+            }
+
+            function setCircle(circle, fraction) {
+                circle.style.strokeDashoffset = circumference - (fraction * circumference);
+            }
+        }
+
+        // Timer (Pomodoro) Functions
+        function initTimer() {
+            const modeSelect = document.getElementById('timer-mode');
+            const pomodoroSettings = document.getElementById('pomodoro-settings');
+            const customTime = document.getElementById('custom-time');
+            const directionSelect = document.getElementById('timer-direction');
+            const soundSelect = document.getElementById('timer-sound');
+            const timerDisplay = document.getElementById('timer-display');
+            const progressCircle = document.getElementById('timer-circle-progress');
+            const startButton = document.querySelector('#timer-controls button[onclick="startTimer()"]');
+            const pauseButton = document.querySelector('#timer-controls button[onclick="pauseTimer()"]');
+            const resetButton = document.querySelector('#timer-controls button[onclick="resetTimer()"]');
+            const timerStatus = document.getElementById('timer-status');
+            const circumference = 2 * Math.PI * 110; // r=110
+            progressCircle.style.strokeDasharray = circumference;
+
+            let timerInterval;
+            let remainingTime = 25 * 60;
+            let totalTime = 25 * 60;
+            let isPaused = true;
+            let isRunning = false;
+            let isPomodoro = true;
+            let isBreak = false;
+            let currentCycle = 0;
+            let workTime = 25 * 60;
+            let shortBreakTime = 5 * 60;
+            let longBreakTime = 15 * 60;
+            let cyclesBeforeLongBreak = 4;
+            let currentSound = null;
+            let alertSound = document.getElementById('alert-sound');
+
+            modeSelect.addEventListener('change', updateTimerMode);
+            soundSelect.addEventListener('change', updateSound);
+            [startButton, pauseButton, resetButton].forEach(btn => btn.addEventListener('click', updateButtonStates));
+
+            function updateTimerMode() {
+                const mode = modeSelect.value;
+                pomodoroSettings.style.display = mode === 'pomodoro' ? 'block' : 'none';
+                customTime.style.display = mode === 'countdown' ? 'block' : 'none';
+                directionSelect.style.display = mode === 'stopwatch' ? 'block' : (mode === 'countdown' ? 'block' : 'none');
+                resetTimer();
+                if (mode === 'pomodoro') {
+                    isPomodoro = true;
+                    updatePomodoroSettings();
+                } else {
+                    isPomodoro = false;
+                }
+            }
+
+            function updatePomodoroSettings() {
+                workTime = parseInt(document.getElementById('work-time').value) * 60 || 25 * 60;
+                shortBreakTime = parseInt(document.getElementById('short-break').value) * 60 || 5 * 60;
+                longBreakTime = parseInt(document.getElementById('long-break').value) * 60 || 15 * 60;
+                cyclesBeforeLongBreak = parseInt(document.getElementById('cycles').value) || 4;
+                remainingTime = workTime;
+                totalTime = workTime;
+                updateDisplay();
+            }
+
+            function updateSound() {
+                if (currentSound) {
+                    currentSound.pause();
+                    currentSound.currentTime = 0;
+                }
+                const sound = soundSelect.value;
+                if (sound === 'rain') {
+                    currentSound = document.getElementById('rain-sound');
+                } else if (sound === 'jungle') {
+                    currentSound = document.getElementById('jungle-sound');
+                } else {
+                    currentSound = null;
+                }
+                if (currentSound && !isPaused && isRunning) {
+                    currentSound.play().catch(error => console.error('Sound playback failed:', error));
+                }
+            }
+
+            function startTimer() {
+                if (isPaused) {
+                    isPaused = false;
+                    isRunning = true;
+                    if (isPomodoro) {
+                        if (currentCycle === 0 || (currentCycle > 0 && !isBreak)) {
+                            remainingTime = workTime;
+                            totalTime = workTime;
+                            isBreak = false;
+                            timerStatus.textContent = 'Work Session';
+                        } else if (currentCycle % cyclesBeforeLongBreak === 0 && currentCycle > 0) {
+                            remainingTime = longBreakTime;
+                            totalTime = longBreakTime;
+                            isBreak = true;
+                            timerStatus.textContent = 'Long Break';
+                        } else {
+                            remainingTime = shortBreakTime;
+                            totalTime = shortBreakTime;
+                            isBreak = true;
+                            timerStatus.textContent = 'Short Break';
+                        }
+                        currentCycle++;
+                    } else if (modeSelect.value === 'countdown') {
+                        remainingTime = parseInt(document.getElementById('custom-minutes').value) * 60 || 25 * 60;
+                        totalTime = remainingTime;
+                        timerStatus.textContent = 'Countdown';
+                    } else if (modeSelect.value === 'stopwatch') {
+                        remainingTime = 0;
+                        totalTime = Infinity;
+                        timerStatus.textContent = 'Stopwatch';
+                    }
+                    timerInterval = setInterval(updateTimer, 1000);
+                    if (currentSound) currentSound.play().catch(error => console.error('Sound playback failed:', error));
+                }
+            }
+
+            function pauseTimer() {
+                if (!isPaused && isRunning) {
+                    isPaused = true;
+                    clearInterval(timerInterval);
+                    if (currentSound) currentSound.pause();
+                }
+            }
+
+            function resetTimer() {
+                isPaused = true;
+                isRunning = false;
+                currentCycle = 0;
+                isBreak = false;
+                if (isPomodoro) {
+                    remainingTime = workTime;
+                    totalTime = workTime;
+                    timerStatus.textContent = 'Ready for Work';
+                } else if (modeSelect.value === 'countdown') {
+                    remainingTime = parseInt(document.getElementById('custom-minutes').value) * 60 || 25 * 60;
+                    totalTime = remainingTime;
+                    timerStatus.textContent = 'Ready';
+                } else {
+                    remainingTime = 0;
+                    totalTime = Infinity;
+                    timerStatus.textContent = 'Ready';
+                }
+                clearInterval(timerInterval);
+                updateDisplay();
+                if (currentSound) {
+                    currentSound.pause();
+                    currentSound.currentTime = 0;
+                }
+            }
+
+            function updateTimer() {
+                if (isPaused) return;
+                const direction = document.getElementById('timer-direction').value || 'down';
+                if (direction === 'down') {
+                    remainingTime--;
+                    if (remainingTime <= 0) {
+                        clearInterval(timerInterval);
+                        alertSound.play().catch(error => console.error('Alert sound failed:', error));
+                        if (isPomodoro) {
+                            if (currentCycle > cyclesBeforeLongBreak * 2) {
+                                alert('All Pomodoro cycles complete!');
+                                resetTimer();
+                            } else {
+                                startTimer(); // Automatically start next phase
+                            }
+                        } else {
+                            alert('Time\'s up!');
+                            resetTimer();
+                        }
+                    }
+                } else {
+                    remainingTime++;
+                }
+                updateDisplay();
+            }
+
+            function updateDisplay() {
+                const minutes = Math.floor(remainingTime / 60);
+                const seconds = remainingTime % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                const fraction = direction === 'down' ? (remainingTime / totalTime) : (remainingTime / (remainingTime + 1));
+                progressCircle.style.strokeDashoffset = circumference * (1 - fraction);
+            }
+
+            function updateButtonStates() {
+                pauseButton.disabled = isPaused;
+                startButton.disabled = !isPaused && isRunning;
+                resetButton.disabled = !isRunning && isPaused;
+            }
+
+            updateTimerMode(); // Initial setup
+            updateDisplay();
+        }
+
+        // Notifications
+        function checkNotifications() {
+            if (Notification.permission !== 'granted') {
+                Notification.requestPermission();
+            }
+            const today = new Date().toISOString().split('T')[0];
+            currentUser.events.forEach(event => {
+                if (event.date === today && event.reminder) {
+                    new Notification('Event Reminder', { body: event.title });
+                }
+            });
+            currentUser.tasks.forEach(task => {
+                if (task.due === today && task.reminder && !task.completed) {
+                    new Notification('Task Reminder', { body: task.title });
+                }
+            });
+        }
+
+        function updateUsers() {
+            const userIndex = users.findIndex(u => u.username === currentUser.username);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+        }
+
+        // Initial load
+        showSection('home');
+        document.getElementById('month-select').value = new Date().getMonth();
+        document.getElementById('year-select').value = new Date().getFullYear();
+    </script>
+</body>
+</html>
